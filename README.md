@@ -1,8 +1,8 @@
 # Sibayak Adventure
 
-Sibayak Adventure adalah aplikasi web rental perlengkapan outdoor untuk membantu pelanggan mencari, memasukkan produk ke keranjang, membuat booking, dan melakukan pembayaran sewa perlengkapan pendakian. Aplikasi ini juga menyediakan panel admin untuk mengelola katalog produk, stok, status booking, pendapatan bulanan, rental aktif, serta denda keterlambatan.
+Sibayak Adventure is a web app for renting outdoor gear that helps customers browse, add products to a cart, create bookings, and pay for hiking equipment rentals. The app also provides an admin panel for managing the product catalog, stock, booking status, monthly revenue, active rentals, and late fees.
 
-Proyek ini cocok untuk bisnis penyewaan alat camping/hiking seperti tenda, carrier, sleeping bag, sepatu hiking, headlamp, trekking pole, matras, kompor portable, dan perlengkapan outdoor lain.
+This project suits camping/hiking equipment rental businesses offering tents, carriers, sleeping bags, hiking shoes, headlamps, trekking poles, mats, portable stoves, and other outdoor gear.
 
 ## Stack
 
@@ -23,96 +23,96 @@ Proyek ini cocok untuk bisnis penyewaan alat camping/hiking seperti tenda, carri
   <img src="https://img.shields.io/badge/Terminal-Kitty-111111?style=for-the-badge&logo=gnometerminal&logoColor=white" alt="Kitty Terminal">
 </p>
 
-## Fitur Utama
+## Key Features
 
-- Katalog produk perlengkapan outdoor dengan detail harga sewa per hari, kategori, stok, dan gambar.
-- Keranjang belanja berbasis session untuk menambah, mengurangi, dan menghapus produk.
-- Booking multi-produk dengan tanggal mulai, tanggal selesai, data penyewa, dan total harga otomatis.
-- Integrasi Midtrans Snap untuk pembayaran.
-- Callback Midtrans untuk memperbarui status booking.
-- Dashboard user untuk melihat aktivitas penyewaan.
-- Panel admin untuk CRUD produk, upload gambar, pencarian, filter kategori, dan status stok.
-- Manajemen booking admin dengan pencarian, filter status, filter tanggal, dan update status.
-- Perhitungan denda saat rental aktif diselesaikan melewati tanggal pengembalian.
+- Outdoor gear product catalog with daily rental price details, category, stock, and images.
+- Session-based shopping cart for adding, reducing, and removing products.
+- Multi-product booking with start date, end date, renter details, and automatic total price.
+- Midtrans Snap integration for payments.
+- Midtrans callback to update booking status.
+- User dashboard for viewing rental activity.
+- Admin panel for product CRUD, image upload, search, category filter, and stock status.
+- Admin booking management with search, status filter, date filter, and status updates.
+- Late fee calculation when an active rental is completed past the return date.
 
-## Kebutuhan Sistem
+## Requirements
 
-- PHP 8.3 atau lebih baru
+- PHP 8.3 or newer
 - Composer
-- Node.js dan npm
+- Node.js and npm
 - MySQL
-- Akun Midtrans Sandbox untuk testing pembayaran
+- A Midtrans Sandbox account for payment testing
 
-## Instalasi
+## Installation
 
-Clone repository:
+Clone the repository:
 
 ```bash
 git clone <url-repository>
 cd sibayak-laravel12
 ```
 
-Install dependency PHP dan JavaScript:
+Install PHP and JavaScript dependencies:
 
 ```bash
 composer install
 npm install
 ```
 
-Buat file environment:
+Create the environment file:
 
 ```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-Siapkan database MySQL, lalu sesuaikan konfigurasi database di `.env`:
+Prepare a MySQL database, then adjust the database configuration in `.env`:
 
 ```sql
 CREATE DATABASE sibayak_adventure;
 ```
 
-Setelah database siap, jalankan migrasi:
+Once the database is ready, run the migrations:
 
 ```bash
 php artisan migrate
 ```
 
-Opsional, isi data contoh:
+Optionally, seed sample data:
 
 ```bash
 php artisan db:seed --class=ProductSeeder
 php artisan db:seed --class=UserSeeder
 ```
 
-Jalankan storage link jika memakai storage Laravel:
+Run the storage link if you use Laravel storage:
 
 ```bash
 php artisan storage:link
 ```
 
-Jalankan aplikasi:
+Run the app:
 
 ```bash
 composer run dev
 ```
 
-Atau jalankan server dan Vite secara terpisah:
+Or run the server and Vite separately:
 
 ```bash
 php artisan serve
 npm run dev
 ```
 
-Aplikasi default berjalan di:
+The app runs at this address by default:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-## Konfigurasi Environment
+## Environment Configuration
 
-Contoh konfigurasi dasar:
+Basic configuration example:
 
 ```env
 APP_NAME="Sibayak Adventure"
@@ -128,7 +128,7 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Tambahkan konfigurasi Midtrans di `.env`:
+Add the Midtrans configuration in `.env`:
 
 ```env
 MIDTRANS_SERVER_KEY=SB-Mid-server-xxxxxxxx
@@ -136,36 +136,36 @@ MIDTRANS_CLIENT_KEY=SB-Mid-client-xxxxxxxx
 MIDTRANS_IS_PRODUCTION=false
 ```
 
-Untuk email, proyek ini sudah menyiapkan konfigurasi Laravel mail dan package Resend. Saat development, `MAIL_MAILER=log` cukup aman agar email masuk ke log lokal.
+For email, this project already ships Laravel mail configuration and the Resend package. During development, `MAIL_MAILER=log` is safe enough to keep emails in the local log.
 
-## Alur Produk
+## Product Flow
 
-1. Pengunjung membuka katalog produk.
-2. User login atau register.
-3. User menambahkan produk ke keranjang atau booking langsung dari detail produk.
-4. User memilih tanggal sewa dan mengisi data penyewa.
-5. Sistem menghitung total berdasarkan jumlah hari, harga per hari, dan kuantitas.
-6. Booking dibuat dengan status `pending`.
-7. Pembayaran diproses melalui Midtrans Snap.
-8. Callback Midtrans mengubah status menjadi `aktif`, `pending`, atau `dibatalkan`.
-9. Admin dapat menyelesaikan booking dan sistem menghitung denda jika terlambat.
+1. A visitor opens the product catalog.
+2. The user logs in or registers.
+3. The user adds products to the cart or books directly from the product detail page.
+4. The user picks the rental dates and fills in the renter details.
+5. The system calculates the total based on the number of days, daily price, and quantity.
+6. The booking is created with `pending` status.
+7. Payment is processed through Midtrans Snap.
+8. The Midtrans callback changes the status to `aktif`, `pending`, or `dibatalkan`.
+9. The admin can complete the booking, and the system calculates a late fee if it is overdue.
 
-## Route Penting
+## Important Routes
 
 ```text
-/                    Halaman utama
-/products            Daftar produk
-/products/{product}  Detail produk
-/cart                Keranjang
-/booking             Form booking dari cart
-/dashboard           Dashboard user
-/admin/dashboard     Dashboard admin
-/admin/products      Manajemen produk admin
-/admin/bookings      Manajemen booking admin
-/midtrans/callback   Callback pembayaran Midtrans
+/                    Home page
+/products            Product list
+/products/{product}  Product detail
+/cart                Cart
+/booking             Booking form from cart
+/dashboard           User dashboard
+/admin/dashboard     Admin dashboard
+/admin/products      Admin product management
+/admin/bookings      Admin booking management
+/midtrans/callback   Midtrans payment callback
 ```
 
-## Build Production
+## Production Build
 
 ```bash
 npm run build
@@ -174,11 +174,11 @@ php artisan route:cache
 php artisan view:cache
 ```
 
-Pastikan `.env`, database lokal, file log, cache, dan upload lokal tidak ikut masuk repository public.
+Make sure `.env`, the local database, log files, cache, and local uploads do not end up in a public repository.
 
 ## Editor & Terminal
 
-Proyek ini nyaman dikembangkan dengan Neovim/NvChad dan Kitty Terminal. Contoh workflow:
+This project is a pleasure to develop with Neovim/NvChad and Kitty Terminal. Example workflow:
 
 ```bash
 kitty
@@ -186,10 +186,10 @@ nvim .
 composer run dev
 ```
 
-Gunakan split terminal untuk menjalankan server Laravel, queue/log, dan Vite jika tidak memakai `composer run dev`.
+Use split terminals to run the Laravel server, queue/log, and Vite if you do not use `composer run dev`.
 
-## Lisensi
+## License
 
 Copyright (c) 2026 Naufal Nabil.
 
-Proyek ini menggunakan fondasi Laravel yang berlisensi MIT. Sesuaikan lisensi repository sesuai kebutuhan sebelum dipublish.
+This project is built on Laravel, which is licensed under MIT. Adjust the repository license as needed before publishing.
