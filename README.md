@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/images/sibayak-adventure-logo.png" alt="Sibayak Adventure" width="520">
+</p>
+
 # Sibayak Adventure
 
 Sibayak Adventure is a web app for renting outdoor gear that helps customers browse, add products to a cart, create bookings, and pay for hiking equipment rentals. The app also provides an admin panel for managing the product catalog, stock, booking status, monthly revenue, active rentals, and late fees.
